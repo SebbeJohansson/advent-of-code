@@ -19,3 +19,12 @@ func Expect[T comparable](t *testing.T, solve aoc.Solver[T], path string, want T
 		t.Fatalf("%s: got %v, want %v", path, got, want)
 	}
 }
+
+// ExpectFunc calls f with in and fails the test
+// if it returns anything other than want.
+func ExpectFunc[In any, Out comparable](t *testing.T, f func(In) Out, in In, want Out) {
+	t.Helper()
+	if got := f(in); got != want {
+		t.Fatalf("%v: got %v, want %v", in, got, want)
+	}
+}
