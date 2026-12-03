@@ -6,6 +6,6 @@ import (
 	"advent-of-code-2026/aoc/aoctest"
 )
 
-func TestExample(t *testing.T) {
-	aoctest.Expect(t, Solve, "test-input.txt", 186276)
+func TestPart1(t *testing.T) {
+	aoctest.Expect(t, Part1, "test-input.txt", 186276)
 }

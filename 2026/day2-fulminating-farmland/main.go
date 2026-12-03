@@ -3,6 +3,7 @@ package main
 import (
 	"fmt"
 	"io"
+	"strings"
 
 	// "sort"
 	// "strconv"
@@ -39,14 +40,16 @@ v 1
 
 */
 
+var positions = map[string]int{
+	"r": 0,
+	"o": 1,
+	"y": 2,
+	"g": 3,
+	"b": 4,
+	"v": 5,
+}
+
 func CalculateSteps(steps string) int {
-	positions := map[string]int{}
-	positions["r"] = 0
-	positions["o"] = 1
-	positions["y"] = 2
-	positions["g"] = 3
-	positions["b"] = 4
-	positions["v"] = 5
 	instructions := steps
 
 	currentPosition := 'r'
@@ -64,8 +67,26 @@ func CalculateSteps(steps string) int {
 	return total
 }
 
-// Solve multiplies together the three IDs that appear most often.
-func Solve(r io.Reader) (int, error) {
+func SortInstructions(instructions string) string {
+	const sortOrder = "rvbgyo"
+	counts := map[string]int{}
+	for i := 0; i < len(instructions); i++ {
+		colour := string(instructions[i])
+		counts[colour]++
+	}
+
+	var sortedInstructions strings.Builder
+	for _, colour := range sortOrder {
+		sortedInstructions.WriteString(strings.Repeat(string(colour), counts[string(colour)]))
+	}
+	return sortedInstructions.String()
+}
+func SortedSteps(instructions string) int {
+	return CalculateSteps(SortInstructions(instructions))
+}
+
+// Part1 counts the steps to follow the first line of colours.
+func Part1(r io.Reader) (int, error) {
 	lines, err := aoc.Lines(r)
 	if err != nil {
 		return 0, err
@@ -75,6 +96,21 @@ func Solve(r io.Reader) (int, error) {
 	return total, nil
 }
 
+// Part2 is not solved yet.
+func Part2(r io.Reader) (int, error) {
+	lines, err := aoc.Lines(r)
+	if err != nil {
+		return 0, err
+	}
+
+	fmt.Println("line: ", lines[0])
+	sortedLine := SortInstructions(lines[0])
+	fmt.Println("sorted line: ", sortedLine)
+	total := CalculateSteps(sortedLine)
+	fmt.Println("sorted line total: ", total)
+	return total, nil
+}
+
 func main() {
-	aoc.Run(Solve)
+	aoc.Run(Part1, Part2)
 }
