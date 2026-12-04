@@ -89,24 +89,22 @@ func Part1(r io.Reader) (int, error) {
 	return total, nil
 }
 
-func Part1(r io.Reader) (int, error) {
+func Part2(r io.Reader) (int, error) {
 	lines, err := aoc.Lines(r)
 	if err != nil {
 		return 0, err
 	}
 
-	total := 0
-	for _, line := range lines {
-		fmt.Println(line)
-		total += CountLine(line)
-		// fmt.Println("patternLength: ", patternLength)
-	}
+	combined := strings.Join(lines, "")
 
+	fmt.Println(combined)
+
+	total := CountLine(combined)
 	fmt.Println("total: ", total)
 
 	return total, nil
 }
 
 func main() {
-	aoc.Run(Part1)
+	aoc.Run(Part1, Part2)
 }
